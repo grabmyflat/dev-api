@@ -8,6 +8,12 @@ const UserSchema = new mongoose.Schema(
       unique: true
     },
 
+    profileId: {
+      type: String,
+      required: true,
+      unique: true
+    },
+
     firstName: {
       type: String,
       required: true,
@@ -40,6 +46,21 @@ const UserSchema = new mongoose.Schema(
       url: String
     },
 
+    city: {
+      type: String,
+      trim: true
+    },
+
+    lookingFor: {
+      type: String,
+      trim: true
+    },
+
+    preference: {
+      type: [String],
+      default: []
+    },
+
     role: {
       type: String,
       enum: ['OWNER', 'TENANT', 'ADMIN'],
@@ -48,7 +69,7 @@ const UserSchema = new mongoose.Schema(
 
     gender: {
       type: String,
-      enum: ['MALE', 'FEMALE', 'OTHER']
+      enum: ['male', 'female', 'any']
     },
 
     occupation: String,
@@ -88,10 +109,5 @@ const UserSchema = new mongoose.Schema(
     timestamps: true
   }
 );
-
-UserSchema.index({ mobile: 1 });
-UserSchema.index({ email: 1 });
-UserSchema.index({ userId: 1 });
-UserSchema.index({ membership: 1 });
 
 module.exports = mongoose.model('User', UserSchema);

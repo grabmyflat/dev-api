@@ -16,9 +16,10 @@ const { getCloudinaryStatus } = require('./config/cloudinary');
 
 const profileRoutes = require('./routes/profile.routes');
 const testRoutes = require('./routes/test.routes');
-const uploadPropertiesImagesRoutes = require('./routes/upload-properties-images.routes');
 const whatsappRoutes = require('./routes/whatsapp.routes');
 const authRoutes = require('./routes/auth.routes');
+const propertyRoutes = require('./routes/property.routes');
+
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -86,7 +87,7 @@ app.get('/health', async (req, res) => {
 
 app.use('/api/users', profileRoutes);
 
-app.use('/api/upload-properties-images', uploadPropertiesImagesRoutes);
+app.use('/api/properties', propertyRoutes);
 
 app.use('/api/test-cloudinary', testRoutes);
 

@@ -21,52 +21,37 @@ const PropertySchema = new mongoose.Schema(
 
     description: String,
 
+    lookingFor: String,
+
     propertyType: {
       type: String,
-      enum: [
-        'FLAT',
-        'APARTMENT',
-        'INDEPENDENT_HOUSE',
-        'VILLA',
-        'PG'
-      ]
+      uppercase: true,
+      enum: ['FLAT', 'APARTMENT', 'INDEPENDENT_HOUSE', 'VILLA', 'PG']
     },
 
     configuration: {
       type: String,
-      enum: [
-        '1RK',
-        '1BHK',
-        '2BHK',
-        '3BHK',
-        '4BHK'
-      ]
+      uppercase: true,
+      enum: ['1RK', '1BHK', '2BHK', '3BHK', '4BHK']
     },
 
     furnishing: {
       type: String,
-      enum: [
-        'FULLY_FURNISHED',
-        'SEMI_FURNISHED',
-        'UNFURNISHED'
-      ]
+      uppercase: true,
+      enum: ['FULLY_FURNISHED', 'SEMI_FURNISHED', 'UNFURNISHED']
     },
 
     occupancy: {
       type: String,
-      enum: ['VACANT', 'OCCUPIED'],
+      uppercase: true,
+      enum: ['VACANT', 'OCCUPIED', 'SINGLE', 'DOUBLE', 'SHARED'],
       default: 'VACANT'
     },
 
     preferredTenant: {
       type: String,
-      enum: [
-        'ANY',
-        'BACHELOR',
-        'FAMILY',
-        'MALE',
-        'FEMALE'
-      ],
+      uppercase: true,
+      enum: ['ANY', 'BACHELOR', 'FAMILY', 'MALE', 'FEMALE'],
       default: 'ANY'
     },
 
@@ -83,6 +68,10 @@ const PropertySchema = new mongoose.Schema(
 
     amenities: [String],
 
+    preference: [String],
+
+    highlights: [String],
+
     address: {
       state: String,
       city: String,
@@ -97,7 +86,6 @@ const PropertySchema = new mongoose.Schema(
         enum: ['Point'],
         default: 'Point'
       },
-
       coordinates: {
         type: [Number],
         default: [0, 0]
@@ -113,13 +101,8 @@ const PropertySchema = new mongoose.Schema(
 
     status: {
       type: String,
-      enum: [
-        'DRAFT',
-        'ACTIVE',
-        'INACTIVE',
-        'RENTED',
-        'DELETED'
-      ],
+      uppercase: true,
+      enum: ['DRAFT', 'ACTIVE', 'INACTIVE', 'RENTED', 'DELETED'],
       default: 'ACTIVE'
     },
 
@@ -143,7 +126,6 @@ const PropertySchema = new mongoose.Schema(
   }
 );
 
-PropertySchema.index({ propertyId: 1 });
 PropertySchema.index({ ownerId: 1 });
 PropertySchema.index({ 'address.city': 1 });
 PropertySchema.index({ rent: 1 });

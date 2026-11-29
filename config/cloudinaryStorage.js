@@ -1,13 +1,12 @@
-const cloudinary = require('./cloudinary');
 const { CloudinaryStorage } = require('multer-storage-cloudinary');
+const { cloudinary } = require('./cloudinary');
 
 const storage = new CloudinaryStorage({
-    cloudinary,
-    params: async (req, file) => ({
-        folder: 'grabmyflat/properties',
-        allowed_formats: ['jpg', 'jpeg', 'png', 'webp'],
-        public_id: `${Date.now()}-${file.originalname.split('.')[0]}`
-    })
+  cloudinary: cloudinary,
+  params: {
+    folder: 'grabmyflat/properties',
+    allowed_formats: ['jpg', 'jpeg', 'png', 'webp'],
+  },
 });
 
 module.exports = storage;

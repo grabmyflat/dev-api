@@ -1,3 +1,4 @@
+const path = require('path');
 const swaggerJsdoc = require('swagger-jsdoc');
 
 const options = {
@@ -10,13 +11,21 @@ const options = {
     },
     servers: [
       {
-        url: 'https://api.grabmyflat.com'
+        url: `http://localhost:${process.env.PORT || 3000}`,
       }
-    ]
+    ],
+    components: {
+      securitySchemes: {
+        bearerAuth: {
+          type: 'http',
+          scheme: 'bearer',
+          bearerFormat: 'JWT',
+        }
+      }
+    }
   },
-  apis: ['./routes/*.js']
+  apis: [path.join(__dirname, 'routes/*.js')],
 };
 
 const swaggerSpec = swaggerJsdoc(options);
-
 module.exports = swaggerSpec;

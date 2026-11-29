@@ -3,16 +3,16 @@ const router = express.Router();
 
 const {
   getProfile,
-  saveProfile,
+  addProfile,
   updateProfile
 } = require('../controllers/profile.controller');
 
 const authMiddleware = require('../middleware/auth.middleware');
 
-router.get('/profile', authMiddleware, getProfile);
+router.get('/getProfile', authMiddleware, getProfile);
 
-router.post('/profile', authMiddleware, saveProfile);
+router.post('/addProfile', authMiddleware, addProfile);
 
-router.put('/profile', authMiddleware, updateProfile);
+router.put('/updateProfile', authMiddleware, updateProfile);
 
 module.exports = router;
