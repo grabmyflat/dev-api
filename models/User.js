@@ -69,7 +69,8 @@ const UserSchema = new mongoose.Schema(
 
     gender: {
       type: String,
-      enum: ['male', 'female', 'any']
+      uppercase: true,
+      enum: ['MALE', 'FEMALE', 'OTHER', 'ANY']
     },
 
     occupation: String,

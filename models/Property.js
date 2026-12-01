@@ -19,6 +19,12 @@ const PropertySchema = new mongoose.Schema(
       required: true
     },
 
+    city: {
+      type: String,
+      required: true,
+      trim: true
+    },
+
     description: String,
 
     lookingFor: String,
@@ -74,7 +80,6 @@ const PropertySchema = new mongoose.Schema(
 
     address: {
       state: String,
-      city: String,
       locality: String,
       pincode: String,
       addressLine: String
@@ -127,7 +132,7 @@ const PropertySchema = new mongoose.Schema(
 );
 
 PropertySchema.index({ ownerId: 1 });
-PropertySchema.index({ 'address.city': 1 });
+PropertySchema.index({ city: 1 });
 PropertySchema.index({ rent: 1 });
 PropertySchema.index({ status: 1 });
 PropertySchema.index({ location: '2dsphere' });
