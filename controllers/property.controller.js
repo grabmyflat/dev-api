@@ -228,10 +228,7 @@ exports.getPropertiesByCity = async (req, res) => {
     const cityRegex = new RegExp(`^\\s*${escapedCity}\\s*$`, 'i');
 
     const properties = await Property.find({
-      $or: [
-        { city: { $regex: cityRegex } },
-        { 'address.city': { $regex: cityRegex } }
-      ],
+      city: { $regex: cityRegex },
       status: { $regex: /^active$/i }
     })
       .populate('ownerId', '-__v')
@@ -486,10 +483,12 @@ exports.searchProperties = async (req, res) => {
         const andConditions = [{ status: 'ACTIVE' }];
 
         if (finalCity) {
+            const escapedCity = finalCity.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
             andConditions.push({
-                'address.city': { $regex: new RegExp(`^${finalCity.trim()}$`, 'i') }
+                city: { $regex: new RegExp(`^\\s*${escapedCity}\\s*$`, 'i') }
             });
         }
+
 
         if (finalLocation) {
             andConditions.push({
